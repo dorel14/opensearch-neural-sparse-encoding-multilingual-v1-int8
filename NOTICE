@@ -1,0 +1,14 @@
+opensearch-neural-sparse-encoding-multilingual-v1-int8
+Copyright 2026 David Orel
+
+This is a modified version of opensearch-neural-sparse-encoding-multilingual-v1
+by the OpenSearch Project
+(https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-multilingual-v1),
+distributed under the Apache License 2.0.
+
+Modifications: the PyTorch checkpoint is exported to ONNX (masked-LM logits),
+and its MatMul weights are quantized to INT8, per channel, with dynamic
+activation quantization (ONNX Runtime quantize_dynamic), except the FFN output
+projection of encoder layer 9, which is kept in FP32. idf.json, the tokenizer
+and the configuration files are copied unchanged. The build recipe is at
+https://github.com/dorel14/opensearch-neural-sparse-encoding-multilingual-v1-int8.
